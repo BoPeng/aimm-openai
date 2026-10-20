@@ -9,7 +9,7 @@ The ``openai`` package is imported when a section first connects, not when aimm 
 """
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
 from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
 from ai_marketplace_monitor.utils import hilight
@@ -134,6 +134,20 @@ class OpenAIBackend(AIBackend):
                 "cheapest), high, original or auto."
             ),
         }
+
+    @classmethod
+    def playbook(cls: Type["OpenAIBackend"], kind: str) -> str:
+        """How the configure chat sets up a section of this service."""
+        from .configure import PLAYBOOKS
+
+        return PLAYBOOKS.get(cls.provider, "") if kind == "ai" else ""
+
+    @classmethod
+    def configure_tools(cls: Type["OpenAIBackend"], provider: str) -> List[Dict[str, Any]]:
+        """The configure chat's tools that ask the service (see configure.py)."""
+        from .configure import configure_tools
+
+        return configure_tools(cls)
 
     @property
     def base_url(self: "OpenAIBackend") -> str | None:
