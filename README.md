@@ -1,0 +1,72 @@
+# aimm-openai
+
+OpenAI, and the services that speak OpenAI's API (DeepSeek, Google Gemini, Ollama), for
+[AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor) (aimm).
+
+aimm searches marketplaces for the items you describe and has an AI rate each listing it
+finds. This plugin lets OpenAI's models, or one of the services below, do the rating.
+
+## Install
+
+```bash
+pip install aimm-openai
+```
+
+## Set up
+
+Name the service in an `[ai.*]` section. Each reads its key from an environment variable
+unless the section sets `api_key`:
+
+| Section | Service | Key | Default model |
+| --- | --- | --- | --- |
+| `[ai.openai]` | OpenAI | `OPENAI_API_KEY` | `gpt-4o` |
+| `[ai.deepseek]` | DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-chat` |
+| `[ai.gemini]` | Google Gemini | `GEMINI_API_KEY` | `gemini-2.5-flash` |
+| `[ai.ollama]` | Ollama on your computer | none | none: name one you pulled |
+
+```toml
+[ai.openai]
+# api_key = "${OPENAI_API_KEY}"
+model = "gpt-4o"
+
+[ai.ollama]
+model = "gemma3"
+# base_url = "http://localhost:11434/v1"
+```
+
+A section of another name chooses its service with `provider`. With a `base_url`, the
+`openai` provider reaches any OpenAI-compatible server (vLLM, LM Studio, OpenRouter and so
+on):
+
+```toml
+[ai.local]
+provider = "openai"
+base_url = "http://localhost:8000/v1"
+model = "qwen3"
+# api_key = "..."   # if the server needs one
+```
+
+A section with its own `base_url` never sends the key in the environment: set `api_key` if
+its server needs one.
+
+## Options
+
+Besides the options of every `[ai.*]` section (`model`, `api_key`, `base_url`, `timeout`,
+`max_retries`, `rate_limit`, `use_images`):
+
+- `image_detail`: how closely the model looks at the listing's photo: `low` (the default and
+  cheapest), `high`, `original` or `auto`.
+
+## Development
+
+```bash
+uv venv .venv
+uv pip install -p .venv/bin/python --no-sources -e ../aimm -e . pytest pytest-asyncio mypy
+.venv/bin/python -m pytest
+```
+
+The tests use no network: they fake the `openai` package's client.
+
+## License
+
+AGPL-3.0-or-later.
