@@ -1,6 +1,6 @@
 # aimm-openai
 
-OpenAI, and the services that speak OpenAI's API (DeepSeek, Google Gemini, Ollama), for
+OpenAI, and the services that speak OpenAI's API (DeepSeek, Google Gemini), for
 [AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor) (aimm).
 
 aimm searches marketplaces for the items you describe and has an AI rate each listing it
@@ -22,16 +22,11 @@ unless the section sets `api_key`:
 | `[ai.openai]` | OpenAI | `OPENAI_API_KEY` | `gpt-4o` |
 | `[ai.deepseek]` | DeepSeek | `DEEPSEEK_API_KEY` | `deepseek-chat` |
 | `[ai.gemini]` | Google Gemini | `GEMINI_API_KEY` | `gemini-2.5-flash` |
-| `[ai.ollama]` | Ollama on your computer | none | none: name one you pulled |
 
 ```toml
 [ai.openai]
 # api_key = "${OPENAI_API_KEY}"
 model = "gpt-4o"
-
-[ai.ollama]
-model = "gemma3"
-# base_url = "http://localhost:11434/v1"
 ```
 
 A section of another name chooses its service with `provider`. With a `base_url`, the
@@ -48,6 +43,10 @@ model = "qwen3"
 
 A section with its own `base_url` never sends the key in the environment: set `api_key` if
 its server needs one.
+
+For models you run with [Ollama](https://ollama.com), install
+[aimm-ollama](https://github.com/BoPeng/aimm-ollama) instead: it needs no OpenAI account or
+key.
 
 ## Options
 

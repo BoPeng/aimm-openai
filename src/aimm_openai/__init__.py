@@ -1,12 +1,10 @@
-"""OpenAI and OpenAI-compatible AI services (DeepSeek, Gemini, Ollama) for AI Marketplace Monitor."""
+"""OpenAI and OpenAI-compatible AI services (DeepSeek, Gemini) for AI Marketplace Monitor."""
 
 from .ai import (
     DeepSeekBackend,
     DeepSeekConfig,
     GeminiBackend,
     GeminiConfig,
-    OllamaBackend,
-    OllamaConfig,
     OpenAIBackend,
     OpenAIConfig,
     RequestError,
@@ -19,8 +17,6 @@ __all__ = [
     "DeepSeekConfig",
     "GeminiBackend",
     "GeminiConfig",
-    "OllamaBackend",
-    "OllamaConfig",
     "OpenAIBackend",
     "OpenAIConfig",
     "RequestError",

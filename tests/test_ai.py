@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import importlib.metadata
 import subprocess
 import sys
 from typing import Any, List
@@ -28,8 +29,6 @@ from ai_marketplace_monitor.testing import demo_listing
 from aimm_openai import (
     DeepSeekBackend,
     GeminiBackend,
-    OllamaBackend,
-    OllamaConfig,
     OpenAIBackend,
     OpenAIConfig,
     RequestError,
@@ -61,7 +60,13 @@ def test_the_providers_are_registered() -> None:
     assert supported_ai_backends["openai"] is OpenAIBackend
     assert supported_ai_backends["deepseek"] is DeepSeekBackend
     assert supported_ai_backends["gemini"] is GeminiBackend
-    assert supported_ai_backends["ollama"] is OllamaBackend
+    # Ollama is a plugin of its own, aimm-ollama
+    plugin = importlib.metadata.distribution("aimm-openai").entry_points
+    assert {e.name for e in plugin if e.group == "ai_marketplace_monitor.ai"} == {
+        "openai",
+        "deepseek",
+        "gemini",
+    }
 
 
 @pytest.mark.parametrize(
@@ -147,17 +152,6 @@ def test_an_openai_compatible_server(
     assert clients[1].kwargs["api_key"] == "own"
 
 
-def test_ollama_needs_no_key_but_a_model(clients: List[FakeOpenAI]) -> None:
-    with pytest.raises(ValueError, match="requires a model"):
-        ai_section("ollama", {})
-    ai = backend("ollama", model="gemma3")
-    assert isinstance(ai.config, OllamaConfig)
-    ai.connect()
-    assert clients[0].kwargs["base_url"] == "http://localhost:11434/v1"
-    backend("ollama", model="gemma3", base_url="http://gpu:11434/v1").connect()
-    assert clients[1].kwargs["base_url"] == "http://gpu:11434/v1"
-
-
 def test_image_detail_is_checked() -> None:
     with pytest.raises(ValueError, match="image_detail"):
         ai_section("openai", {"api_key": KEY, "image_detail": "medium"})
@@ -172,9 +166,7 @@ def test_hooks() -> None:
     )
     assert DeepSeekBackend.starter_config("cheap").startswith("[ai.cheap]\n")
     assert "${DEEPSEEK_API_KEY}" in DeepSeekBackend.starter_config()
-    assert 'model = "gemma3"' in OllamaBackend.starter_config()
     assert "GEMINI_API_KEY" in GeminiBackend.option_help()["api_key"]
-    assert "required" in OllamaBackend.option_help()["model"]
     assert {b.display_name for b in (OpenAIBackend, GeminiBackend)} == {"OpenAI", "Google Gemini"}
 
 

@@ -43,7 +43,6 @@ def rate(request: Dict[str, Any]) -> Any:
             "gemini-2.5-pro",
             "https://generativelanguage.googleapis.com/v1beta/openai/",
         ),
-        ({"ollama": {"model": "gemma3"}}, None, "gemma3", "http://localhost:11434/v1"),
         (
             {
                 "local": {

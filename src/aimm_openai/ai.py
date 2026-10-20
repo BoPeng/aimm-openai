@@ -1,8 +1,9 @@
-"""OpenAI, and the OpenAI-compatible services DeepSeek, Google Gemini and Ollama.
+"""OpenAI, and the OpenAI-compatible services DeepSeek and Google Gemini.
 
-Each service is a provider of its own, so ``[ai.openai]``, ``[ai.deepseek]``, ``[ai.gemini]``
-and ``[ai.ollama]`` work by name. A section with ``provider = "openai"`` and a ``base_url``
-reaches any other server that speaks OpenAI's chat completions API.
+Each service is a provider of its own, so ``[ai.openai]``, ``[ai.deepseek]`` and
+``[ai.gemini]`` work by name. A section with ``provider = "openai"`` and a ``base_url``
+reaches any other server that speaks OpenAI's chat completions API. (Ollama is a plugin of
+its own, aimm-ollama.)
 
 The ``openai`` package is imported when a section first connects, not when aimm starts.
 """
@@ -90,21 +91,6 @@ class GeminiConfig(OpenAIConfig):
     """An ``[ai.*]`` section of Gemini: its key is GEMINI_API_KEY unless it sets api_key."""
 
     api_key_env: ClassVar[str | None] = "GEMINI_API_KEY"
-
-
-@dataclass
-class OllamaConfig(OpenAIConfig):
-    """An ``[ai.*]`` section of Ollama: no key, and a model the user has pulled."""
-
-    api_key_env: ClassVar[str | None] = None
-    requires_api_key: ClassVar[bool] = False
-
-    def handle_model(self: "OllamaConfig") -> None:
-        if not self.model and self.enabled is not False:
-            raise ValueError(
-                f"AI service {hilight(self.name)} requires a model you have pulled into "
-                'Ollama, e.g. model = "gemma3".'
-            )
 
 
 class OpenAIBackend(AIBackend):
@@ -229,33 +215,3 @@ class GeminiBackend(OpenAIBackend):
     default_model = "gemini-2.5-flash"
     provider = "gemini"
     default_base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
-
-
-class OllamaBackend(OpenAIBackend):
-    """Ollama, a server of local models, through its OpenAI-compatible API."""
-
-    display_name = "Ollama"
-    type_description = "models running on your own computer with Ollama (no API key)"
-    config_class = OllamaConfig
-    # Ollama serves the models the user has pulled: the section names one
-    default_model = None
-    provider = "ollama"
-    default_base_url = "http://localhost:11434/v1"
-
-    @classmethod
-    def starter_config(cls: Type["OllamaBackend"], provider: str = "") -> str:
-        return (
-            f"[ai.{provider or cls.provider}]\n"
-            '# a model you have pulled with "ollama pull"\n'
-            'model = "gemma3"\n'
-            f'# base_url = "{cls.default_base_url}"\n'
-        )
-
-    @classmethod
-    def option_help(cls: Type["OllamaBackend"]) -> Mapping[str, Any]:
-        return {
-            **super().option_help(),
-            "model": 'A model you have pulled with "ollama pull", e.g. gemma3 (required).',
-            "api_key": "Not needed: Ollama has no keys.",
-            "base_url": f"The address of the Ollama server; {cls.default_base_url} by default.",
-        }

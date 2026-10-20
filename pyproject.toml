@@ -1,12 +1,12 @@
 [project]
 name = "aimm-openai"
 version = "0.1.0"
-description = "OpenAI and OpenAI-compatible AI services (DeepSeek, Gemini, Ollama) for AI Marketplace Monitor"
+description = "OpenAI and OpenAI-compatible AI services (DeepSeek, Gemini) for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0-or-later" }
-keywords = ["ai-marketplace-monitor", "aimm", "openai", "deepseek", "gemini", "ollama"]
+keywords = ["ai-marketplace-monitor", "aimm", "openai", "deepseek", "gemini"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
@@ -21,7 +21,6 @@ Homepage = "https://github.com/BoPeng/aimm-openai"
 openai = "aimm_openai:OpenAIBackend"
 deepseek = "aimm_openai:DeepSeekBackend"
 gemini = "aimm_openai:GeminiBackend"
-ollama = "aimm_openai:OllamaBackend"
 
 [build-system]
 requires = ["hatchling"]
