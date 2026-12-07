@@ -11,8 +11,8 @@ from typing import Any, List
 import httpx2
 import openai
 import pytest
-from ai_marketplace_monitor import ai as core_ai
-from ai_marketplace_monitor.ai import (
+from aimm_core import ai as core_ai
+from aimm_core.ai import (
     EVALUATE_SYSTEM,
     IMAGE_NOTE,
     SUMMARY_SYSTEM,
@@ -23,8 +23,8 @@ from ai_marketplace_monitor.ai import (
     retry_after,
     supported_ai_backends,
 )
-from ai_marketplace_monitor.marketplaces.base import ItemConfig, MarketplaceConfig
-from ai_marketplace_monitor.testing import demo_listing
+from aimm_core.marketplaces.base import ItemConfig, MarketplaceConfig
+from aimm_core.testing import demo_listing
 
 from aimm_openai import (
     DeepSeekBackend,
@@ -62,7 +62,7 @@ def test_the_providers_are_registered() -> None:
     assert supported_ai_backends["gemini"] is GeminiBackend
     # Ollama is a plugin of its own, aimm-ollama
     plugin = importlib.metadata.distribution("aimm-openai").entry_points
-    assert {e.name for e in plugin if e.group == "ai_marketplace_monitor.ai"} == {
+    assert {e.name for e in plugin if e.group == "aimm_core.ai"} == {
         "openai",
         "deepseek",
         "gemini",
@@ -173,7 +173,7 @@ def test_hooks() -> None:
 def test_importing_the_plugin_does_not_load_openai() -> None:
     code = (
         "import sys, aimm_openai\n"
-        "from ai_marketplace_monitor.ai import supported_ai_backends\n"
+        "from aimm_core.ai import supported_ai_backends\n"
         "assert 'openai' in supported_ai_backends\n"
         "print('openai' in sys.modules)"
     )

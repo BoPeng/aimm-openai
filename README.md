@@ -1,7 +1,7 @@
 # aimm-openai
 
 OpenAI, and the services that speak OpenAI's API (DeepSeek, Google Gemini), for
-[AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor) (aimm).
+[AI Marketplace Monitor](https://github.com/BoPeng/aimm-core) (aimm).
 
 aimm searches marketplaces for the items you describe and has an AI rate each listing it
 finds. This plugin lets OpenAI's models, or one of the services below, do the rating.
@@ -68,7 +68,7 @@ what they find with your approval.
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python --no-sources -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy
+uv pip install -p .venv/bin/python --no-sources -e ../aimm-core -e ../aimm-configure -e . pytest pytest-asyncio mypy
 .venv/bin/python -m pytest
 ```
 

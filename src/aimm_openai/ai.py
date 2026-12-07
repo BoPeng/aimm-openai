@@ -11,13 +11,13 @@ The ``openai`` package is imported when a section first connects, not when aimm 
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
-from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
-from ai_marketplace_monitor.utils import hilight
+from aimm_core.ai import AIBackend, AIConfig, ListingImage
+from aimm_core.utils import hilight
 
 if TYPE_CHECKING:
     from openai import OpenAI
 
-PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+PROJECT_URL = "https://github.com/BoPeng/aimm-core"
 # seconds a request may take when the section sets no timeout
 DEFAULT_TIMEOUT = 120
 # how closely the model looks at the listing's photo
