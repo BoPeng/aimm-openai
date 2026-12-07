@@ -58,7 +58,7 @@ Besides the options of every `[ai.*]` section (`model`, `api_key`, `base_url`, `
 
 ## With `aimm configure`
 
-With [aimm-configure](https://github.com/unitysvc-labs/aimm-configure) installed, the configure
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the configure
 chat knows where each service's key comes from, and lists the models a key may use with
 `openai.list_models`, `deepseek.list_models` and `gemini.list_models` (with the section's key
 and `base_url`, else the service's environment variable). The tools only read; the chat sets
