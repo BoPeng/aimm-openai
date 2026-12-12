@@ -14,4 +14,4 @@ pip install aimm-openai
 
 ## What it provides
 
-- [AI service](ai.md): how to set it up and its options
+- [AI service](ai.md): rate listings with OpenAI, DeepSeek, Gemini or any OpenAI-compatible service: setup and options
