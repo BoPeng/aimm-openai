@@ -24,7 +24,7 @@ PLAYBOOKS: Dict[str, str] = {
   `api_key = "${OPENAI_API_KEY}"`).
 - The default model is gpt-4o. openai.list_models lists the models the key may use; a
   smaller one (e.g. gpt-4o-mini) costs less. Pick one that reads images: aimm sends the
-  listing's photo.
+  listing's photo. `use_images = 3` sends up to three photos, at the cost of their tokens.
 - Any other OpenAI-compatible server (vLLM, LM Studio, OpenRouter...): a section with
   `provider = "openai"` and its `base_url`, and its own `api_key` if it needs one (the
   OPENAI_API_KEY is never sent elsewhere). openai.list_models asks that server too.

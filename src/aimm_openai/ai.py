@@ -9,7 +9,7 @@ The ``openai`` package is imported when a section first connects, not when aimm 
 """
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Sequence, Type
 
 from aimm_core.ai import AIBackend, AIConfig, ListingImage
 from aimm_core.utils import hilight
@@ -100,6 +100,8 @@ class OpenAIBackend(AIBackend):
     type_description = "OpenAI's GPT models, or any OpenAI-compatible server (set base_url)"
     config_class: ClassVar[Type[AIConfig]] = OpenAIConfig
     default_model: ClassVar[str | None] = "gpt-4o"
+    # `use_images = 3` sends up to three photos of a listing: one image_url part for each
+    multiple_images = True
     # the provider's name, as registered
     provider: ClassVar[str] = "openai"
     # where requests go unless the section sets base_url (None: OpenAI's own API)
@@ -175,16 +177,20 @@ class OpenAIBackend(AIBackend):
         prompt: str,
         image: ListingImage | None = None,
         timeout: float | None = None,
+        images: Sequence[ListingImage] = (),
     ) -> str:
         assert self.client is not None
         content: Any = prompt
         if image is not None:
             content = [
                 {"type": "text", "text": prompt},
-                {
-                    "type": "image_url",
-                    "image_url": {"url": image.data_url, "detail": self.config.image_detail},
-                },
+                *(
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": x.data_url, "detail": self.config.image_detail},
+                    }
+                    for x in (image, *images)
+                ),
             ]
         try:
             response: Any = self.client.chat.completions.create(
